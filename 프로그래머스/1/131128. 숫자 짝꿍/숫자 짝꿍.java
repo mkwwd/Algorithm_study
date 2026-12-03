@@ -3,33 +3,31 @@ import java.util.*;
 class Solution {
     public String solution(String X, String Y) {
         
-        int maxX = X.length();
-        int maxY = Y.length();
-        int indexX = 0;
-        int indexY = 0;
+        int indexX = X.length()-1;
+        int indexY = Y.length()-1;
         
         StringBuilder sb = new StringBuilder();
         
-        String[] arrX = X.split("");
-        String[] arrY = Y.split("");
+        char[] arrX = X.toCharArray();
+        char[] arrY = Y.toCharArray();
         
         String answer = "";
         
-        Arrays.sort(arrX, Collections.reverseOrder());
-        Arrays.sort(arrY, Collections.reverseOrder());
+        Arrays.sort(arrX);
+        Arrays.sort(arrY);
         
-        while(indexX < maxX && indexY < maxY){
-            int x = Integer.parseInt(arrX[indexX]);
-            int y = Integer.parseInt(arrY[indexY]);
+        while(indexX >= 0 && indexY >= 0){
+            char x = arrX[indexX];
+            char y = arrY[indexY];
             if(x > y){
-                while(indexX < maxX && x == Integer.parseInt(arrX[indexX])) indexX++;
+                while(indexX >= 0 && x == arrX[indexX]) indexX--;
             }else if(x < y){
-                while(indexY < maxY && y == Integer.parseInt(arrY[indexY])) indexY++;
+                while(indexY >= 0 && y == arrY[indexY]) indexY--;
             }else{
                 sb.append(arrX[indexX]);
-                indexX++;
-                indexY++;
-                if(x == 0 && sb.length() == 1) break; 
+                indexX--;
+                indexY--;
+                if(x == '0' && sb.length() == 1) break; 
             }
         }
         
