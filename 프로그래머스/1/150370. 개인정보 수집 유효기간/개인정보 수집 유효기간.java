@@ -15,6 +15,7 @@ class Solution {
         }
         
         Deque<Integer> que = new ArrayDeque<>();
+        int now = year*12*28 + month*28 + day;
         
         for(int i=0; i<privacies.length; i++){
             int getYear = Integer.parseInt(privacies[i].substring(0, 4));
@@ -22,25 +23,8 @@ class Solution {
             int getDay = Integer.parseInt(privacies[i].substring(8, 10));
             String type = privacies[i].substring(11);
             
-            int getLimit = limit.get(type);
-            
-            getMonth += getLimit;
-            getDay -= 1;
-            if(getDay == 0){
-                getDay = 28;
-                getMonth --;
-            }
-            if(getMonth > 12) {
-                getYear += getMonth/12;
-                getMonth = getMonth%12;
-                if(getMonth == 0) {
-                    getMonth = 12;
-                    getYear--;
-                }
-            }
-            
-            int now = year*10000 + month*100+day;
-            int get = getYear*10000 + getMonth*100 + getDay;
+            int getLimit = limit.get(type);                    
+            int get = getYear*12*28 + (getMonth+getLimit)*28 + getDay -1;
 
             if(now > get) que.add(i+1);
         }
